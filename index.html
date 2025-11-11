@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund.tires - Crowd Funding × Pump.tires Hybrid on PulseChain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rainbow-1: #ffdb01;
+            --rainbow-2: #ff851f;
+            --rainbow-3: #ff3d3d;
+            --rainbow-4: #ff0f6f;
+            --rainbow-5: #f0f;
+            --purple-1: #35071d;
+            --purple-2: #480f2b;
+            --purple-3: #660f3a;
+            --purple-4: #941970;
+            --purple-5: #d51ce1;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .rainbow-gradient {
+            background: linear-gradient(30deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+        }
+        
+        .purple-gradient {
+            background: linear-gradient(135deg, var(--purple-1), var(--purple-2), var(--purple-3), var(--purple-4), var(--purple-5));
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .tire-texture {
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 61, 61, 0.3);
+        }
+        
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(255, 219, 1, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(255, 15, 111, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 61, 61, 0.2);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(30deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full rainbow-gradient flex items-center justify-center">
+                        <i class="fas fa-tire text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Fund.tires</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white hover:text-purple-400 transition-colors">Discover</a>
+                    <a href="create.html" class="text-white hover:text-purple-400 transition-colors">Create</a>
+                    <a href="contributors.html" class="text-white hover:text-purple-400 transition-colors">Top Contributors</a>
+                    <a href="#" class="text-white hover:text-purple-400 transition-colors">About</a>
+                </div>
+                
+                <button id="connectWallet" class="px-4 py-2 rounded-lg glassmorphism hover:bg-white/10 transition-all">
+                    <span class="flex items-center space-x-2">
+                        <i class="fas fa-wallet"></i>
+                        <span>Connect Wallet</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen hero-bg flex items-center justify-center pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <div class="space-y-4">
+                        <h1 class="text-5xl lg:text-7xl font-black leading-tight">
+                            <span class="gradient-text">CrowdFund</span>
+                            <br>
+                            <span class="text-white">meets</span>
+                            <br>
+                            <span class="gradient-text">Pump.tires</span>
+                        </h1>
+                        <div class="text-xl lg:text-2xl text-gray-300">
+                            <span id="typed-text"></span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-lg text-gray-400 leading-relaxed max-w-2xl">
+                        The world's first hybrid crowdfunding platform on PulseChain. Create campaigns in 30 seconds. 
+                        Support causes in PLS. Every contribution burns supply and climbs rankings. 
+                        CrowdFund trust meets Pump.tires' discovery.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="window.location.href='create.html'" class="px-8 py-4 rounded-xl rainbow-gradient text-white font-semibold text-lg glow-effect hover:scale-105 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-rocket"></i>
+                                <span>Create Campaign</span>
+                            </span>
+                        </button>
+                        <button onclick="window.location.href='discover.html'" class="px-8 py-4 rounded-xl glassmorphism text-white font-semibold text-lg hover:bg-white/10 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-compass"></i>
+                                <span>Discover</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right Content - PLS Price Chart -->
+                <div class="space-y-6">
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold">Live PLS Price</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-400 rounded-full pulse-animation"></div>
+                                <span class="text-sm text-gray-400">Live</span>
+                            </div>
+                        </div>
+                        <div id="priceChart" class="h-64"></div>
+                        <div class="mt-4 grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <div class="text-2xl font-bold gradient-text" id="currentPrice">$0.0001</div>
+                                <div class="text-xs text-gray-400">Current</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-green-400" id="priceChange">+2.5%</div>
+                                <div class="text-xs text-gray-400">24h</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-purple-400" id="burnTotal">1,247</div>
+                                <div class="text-xs text-gray-400">PLS Burned</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Burn Projection Calculator -->
+                    <div class="glassmorphism rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-4">Burn Projection</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-2">Daily Volume (PLS)</label>
+                                <input type="number" id="dailyVolume" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white" placeholder="10000" value="10000">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <div class="text-sm text-gray-400">Daily Burn</div>
+                                    <div class="text-xl font-bold text-red-400" id="dailyBurn">100 PLS</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Monthly Burn</div>
+                                    <div class="text-xl font-bold text-red-400" id="monthlyBurn">3,000 PLS</div>
+                                </div>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-red-500 to-red-400 h-2 rounded-full" style="width: 15%"></div>
+                            </div>
+                            <div class="text-xs text-gray-400">Supply reduction impact</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-gradient-to-b from-transparent to-gray-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6">
+                    <span class="gradient-text">Why Fund.tires?</span>
+                </h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    The perfect fusion of Pulsechain trusted infrastructure with Pump.tires' viral discovery mechanics, 
+                    powered by PulseChain's deflationary tokenomics.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl rainbow-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-bolt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">30-Second Launch</h3>
+                    <p class="text-gray-400">
+                        Create your campaign instantly. No approval processes, no waiting periods. 
+                        Just connect wallet, pay creation fee, and go live immediately.
+                    </p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl purple-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-fire text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Deflationary Burn</h3>
+                    <p class="text-gray-400">
+                        Every contribution burns 1% of PLS permanently. Creation fees are 100% burned. 
+                        Fundraising creates scarcity for all PLS holders.
+                    </p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl rainbow-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Viral Discovery</h3>
+                    <p class="text-gray-400">
+                        Trending algorithms based on contribution velocity. Real-time activity feeds. 
+                        Competitive rankings drive viral momentum and FOMO.
+                    </p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl purple-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Staged Safety</h3>
+                    <p class="text-gray-400">
+                        Creator deposits ensure commitment. Milestone-based releases with investor approval. 
+                        Automatic refunds if milestones fail.
+                    </p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl rainbow-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-eye text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Live Transparency</h3>
+                    <p class="text-gray-400">
+                        Real-time PLS price charts. Burn projection calculators. Individual and global 
+                        burn tracking. Complete on-chain verification.
+                    </p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover tire-texture">
+                    <div class="w-12 h-12 rounded-xl purple-gradient flex items-center justify-center mb-4">
+                        <i class="fas fa-trophy text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Address-Only Identity</h3>
+                    <p class="text-gray-400">
+                        Pure Web3 experience. Wallet address is your identity. No usernames, emails, 
+                        or personal data required. Maximum privacy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Contributors Preview -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6">
+                    <span class="gradient-text">Top Contributors</span>
+                </h2>
+                <p class="text-xl text-gray-400">
+                    See who's making the biggest impact on the PulseChain ecosystem
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Contributor 1 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-600 flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">1</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold">0x742d...8B4e</div>
+                            <div class="text-sm text-gray-400">Platinum Contributor</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-bold gradient-text">15,247</div>
+                            <div class="text-xs text-gray-400">PLS Contributed</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-red-400">152</div>
+                            <div class="text-xs text-gray-400">PLS Burned</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contributor 2 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-gray-400 to-gray-600 flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">2</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold">0xA107...9D27</div>
+                            <div class="text-sm text-gray-400">Gold Contributor</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-bold gradient-text">12,891</div>
+                            <div class="text-xs text-gray-400">PLS Contributed</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-red-400">129</div>
+                            <div class="text-xs text-gray-400">PLS Burned</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contributor 3 -->
+                <div class="glassmorphism rounded-2xl p-6 card-hover">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-amber-600 to-amber-800 flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">3</span>
+                        </div>
+                        <div>
+                            <div class="font-semibold">0x9D00...A020</div>
+                            <div class="text-sm text-gray-400">Silver Contributor</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <div class="text-2xl font-bold gradient-text">9,654</div>
+                            <div class="text-xs text-gray-400">PLS Contributed</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-red-400">97</div>
+                            <div class="text-xs text-gray-400">PLS Burned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="window.location.href='contributors.html'" class="px-6 py-3 rounded-xl glassmorphism hover:bg-white/10 transition-all">
+                    View All Rankings
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 rounded-full rainbow-gradient flex items-center justify-center">
+                        <i class="fas fa-tire text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Fund.tires</span>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    The world's first CrowdFund × Pump.tires hybrid on PulseChain
+                </p>
+                <p class="text-sm text-gray-500">
+                    © 2025 Fund.tires. Built on PulseChain for the community.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

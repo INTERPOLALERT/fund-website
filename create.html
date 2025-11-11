@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Campaign - Fund.tires</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --rainbow-1: #ffdb01;
+            --rainbow-2: #ff851f;
+            --rainbow-3: #ff3d3d;
+            --rainbow-4: #ff0f6f;
+            --rainbow-5: #f0f;
+            --purple-1: #35071d;
+            --purple-2: #480f2b;
+            --purple-3: #660f3a;
+            --purple-4: #941970;
+            --purple-5: #d51ce1;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .rainbow-gradient {
+            background: linear-gradient(30deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+        }
+        
+        .purple-gradient {
+            background: linear-gradient(135deg, var(--purple-1), var(--purple-2), var(--purple-3), var(--purple-4), var(--purple-5));
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 10, 0.8);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(30deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background: linear-gradient(30deg, var(--rainbow-1), var(--rainbow-2), var(--rainbow-3), var(--rainbow-4), var(--rainbow-5));
+        }
+        
+        .step-indicator.completed {
+            background: linear-gradient(135deg, var(--purple-1), var(--purple-2), var(--purple-3), var(--purple-4), var(--purple-5));
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--rainbow-3);
+            box-shadow: 0 0 0 3px rgba(255, 61, 61, 0.1);
+        }
+        
+        .milestone-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .milestone-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--rainbow-3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-blur border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full rainbow-gradient flex items-center justify-center">
+                        <i class="fas fa-tire text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Fund.tires</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-white hover:text-purple-400 transition-colors">Home</a>
+                    <a href="discover.html" class="text-white hover:text-purple-400 transition-colors">Discover</a>
+                    <a href="contributors.html" class="text-white hover:text-purple-400 transition-colors">Top Contributors</a>
+                    <a href="#" class="text-white hover:text-purple-400 transition-colors">About</a>
+                </div>
+                
+                <button id="connectWallet" class="px-4 py-2 rounded-lg glassmorphism hover:bg-white/10 transition-all">
+                    <span class="flex items-center space-x-2">
+                        <i class="fas fa-wallet"></i>
+                        <span>Connect Wallet</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-24 pb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl lg:text-5xl font-black mb-6">
+                    <span class="gradient-text">Create Your Campaign</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Launch your fundraiser in 30 seconds with staged funding protection. 
+                    Creator deposits ensure commitment, milestone releases ensure progress.
+                </p>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="flex justify-center mb-12">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <div id="step1" class="step-indicator active w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                        <span class="text-sm">Setup</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-gray-600"></div>
+                    <div class="flex items-center space-x-2">
+                        <div id="step2" class="step-indicator w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-sm font-bold">2</div>
+                        <span class="text-sm">Story</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-gray-600"></div>
+                    <div class="flex items-center space-x-2">
+                        <div id="step3" class="step-indicator w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-sm font-bold">3</div>
+                        <span class="text-sm">Milestones</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-gray-600"></div>
+                    <div class="flex items-center space-x-2">
+                        <div id="step4" class="step-indicator w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-sm font-bold">4</div>
+                        <span class="text-sm">Launch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1: Basic Setup -->
+            <div id="step1Content" class="step-content">
+                <div class="glassmorphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6">Campaign Setup</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Campaign Title</label>
+                            <input type="text" id="campaignTitle" class="w-full form-input rounded-lg px-4 py-3 text-white" 
+                                   placeholder="Enter your campaign title" maxlength="100">
+                            <div class="text-xs text-gray-400 mt-1">
+                                <span id="titleLength">0</span>/100 characters
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Category</label>
+                                <select id="campaignCategory" class="w-full form-input rounded-lg px-4 py-3 text-white">
+                                    <option value="">Select category</option>
+                                    <option value="Personal">Personal</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Charity">Charity</option>
+                                    <option value="Emergency">Emergency</option>
+                                    <option value="Creative">Creative</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Duration (Days)</label>
+                                <input type="range" id="campaignDuration" min="7" max="90" value="30" 
+                                       class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                                <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                    <span>7 days</span>
+                                    <span id="durationValue">30 days</span>
+                                    <span>90 days</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Funding Goal (PLS)</label>
+                                <input type="number" id="fundingGoal" class="w-full form-input rounded-lg px-4 py-3 text-white" 
+                                       placeholder="10000" min="100">
+                                <div class="text-xs text-gray-400 mt-1">
+                                    Minimum: 100 PLS
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Number of Milestones</label>
+                                <select id="milestoneCount" class="w-full form-input rounded-lg px-4 py-3 text-white">
+                                    <option value="1">1 milestone</option>
+                                    <option value="3">3 milestones</option>
+                                    <option value="5" selected>5 milestones</option>
+                                    <option value="10">10 milestones</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-800/50 rounded-lg p-4">
+                            <h3 class="font-semibold mb-3">Staged Funding Details</h3>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <span class="text-gray-400">Stage Amount:</span>
+                                    <span id="stageAmount" class="font-semibold ml-2">2,000 PLS</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-400">Creator Deposit:</span>
+                                    <span id="creatorDeposit" class="font-semibold ml-2">10,000 PLS</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-400">Creation Fee:</span>
+                                    <span id="creationFee" class="font-semibold ml-2 text-red-400">25 PLS</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-400">Total Required:</span>
+                                    <span id="totalRequired" class="font-semibold ml-2 text-yellow-400">10,025 PLS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end mt-8">
+                        <button onclick="nextStep(2)" class="px-8 py-3 rounded-xl rainbow-gradient text-white font-semibold hover:scale-105 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <span>Next: Story</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Story & Media -->
+            <div id="step2Content" class="step-content hidden">
+                <div class="glassmorphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6">Campaign Story</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Campaign Description</label>
+                            <textarea id="campaignDescription" rows="6" class="w-full form-input rounded-lg px-4 py-3 text-white" 
+                                      placeholder="Tell your story. What are you raising funds for? Why should people support you?"></textarea>
+                            <div class="text-xs text-gray-400 mt-1">
+                                <span id="descriptionLength">0</span> characters
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Cover Image</label>
+                                <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center hover:border-gray-400 transition-colors">
+                                    <i class="fas fa-image text-4xl text-gray-500 mb-4"></i>
+                                    <p class="text-gray-400 mb-2">Upload campaign cover image</p>
+                                    <button class="px-4 py-2 glassmorphism rounded-lg text-sm hover:bg-white/10 transition-all">
+                                        Choose File
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Team Members (Optional)</label>
+                                <div class="space-y-3">
+                                    <input type="text" class="w-full form-input rounded-lg px-4 py-2 text-white text-sm" 
+                                           placeholder="Team member name & role">
+                                    <input type="text" class="w-full form-input rounded-lg px-4 py-2 text-white text-sm" 
+                                           placeholder="Team member name & role">
+                                    <button class="text-sm text-purple-400 hover:text-purple-300">
+                                        + Add another member
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Video URL (Optional)</label>
+                            <input type="url" id="videoUrl" class="w-full form-input rounded-lg px-4 py-3 text-white" 
+                                   placeholder="YouTube or Vimeo URL">
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="previousStep(1)" class="px-8 py-3 rounded-xl glassmorphism text-white font-semibold hover:bg-white/10 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </span>
+                        </button>
+                        <button onclick="nextStep(3)" class="px-8 py-3 rounded-xl rainbow-gradient text-white font-semibold hover:scale-105 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <span>Next: Milestones</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Milestones -->
+            <div id="step3Content" class="step-content hidden">
+                <div class="glassmorphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6">Define Milestones</h2>
+                    
+                    <div class="mb-6">
+                        <p class="text-gray-400 mb-4">
+                            Break your project into stages. Each milestone requires proof of completion before funds are released.
+                            Your deposits ensure commitment - if you fail to deliver, investors get refunded.
+                        </p>
+                    </div>
+                    
+                    <div id="milestonesList" class="space-y-4">
+                        <!-- Milestones will be dynamically generated -->
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-lg p-4 mt-6">
+                        <h3 class="font-semibold mb-3">Safety Overview</h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <span class="text-gray-400">Investor Protection:</span>
+                                <span class="font-semibold ml-2 text-green-400">100%</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Creator Risk:</span>
+                                <span class="font-semibold ml-2 text-yellow-400">Deposit Required</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Approval Method:</span>
+                                <span class="font-semibold ml-2">Investor Vote</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-400">Refund Speed:</span>
+                                <span class="font-semibold ml-2 text-green-400">Instant</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="previousStep(2)" class="px-8 py-3 rounded-xl glassmorphism text-white font-semibold hover:bg-white/10 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </span>
+                        </button>
+                        <button onclick="nextStep(4)" class="px-8 py-3 rounded-xl rainbow-gradient text-white font-semibold hover:scale-105 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <span>Next: Review</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Review & Launch -->
+            <div id="step4Content" class="step-content hidden">
+                <div class="glassmorphism rounded-2xl p-8">
+                    <h2 class="text-2xl font-bold mb-6">Review & Launch</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Campaign Summary</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Title:</span>
+                                    <span id="reviewTitle">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Category:</span>
+                                    <span id="reviewCategory">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Goal:</span>
+                                    <span id="reviewGoal">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Duration:</span>
+                                    <span id="reviewDuration">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Milestones:</span>
+                                    <span id="reviewMilestones">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold mb-4">Financial Summary</h3>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Creation Fee:</span>
+                                    <span id="reviewCreationFee" class="text-red-400">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Creator Deposit:</span>
+                                    <span id="reviewDeposit" class="text-yellow-400">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Gas Fee:</span>
+                                    <span id="reviewGasFee">~5 PLS</span>
+                                </div>
+                                <div class="border-t border-gray-600 pt-3 mt-3">
+                                    <div class="flex justify-between font-semibold">
+                                        <span>Total Required:</span>
+                                        <span id="reviewTotal" class="text-yellow-400">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-gradient-to-r from-red-900/30 to-orange-900/30 rounded-lg border border-red-500/30">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-fire text-red-400 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-red-400 mb-1">Burn Notice</h4>
+                                <p class="text-sm text-gray-300">
+                                    All creation fees and deposits are burned permanently. This creates deflationary pressure 
+                                    on PLS supply and cannot be refunded. Make sure you're ready to commit before launching.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="previousStep(3)" class="px-8 py-3 rounded-xl glassmorphism text-white font-semibold hover:bg-white/10 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Back</span>
+                            </span>
+                        </button>
+                        <button id="launchCampaign" class="px-8 py-3 rounded-xl rainbow-gradient text-white font-semibold hover:scale-105 transition-all">
+                            <span class="flex items-center space-x-2">
+                                <i class="fas fa-rocket"></i>
+                                <span>Launch Campaign</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-2 mb-4">
+                    <div class="w-8 h-8 rounded-full rainbow-gradient flex items-center justify-center">
+                        <i class="fas fa-tire text-white text-sm"></i>
+                    </div>
+                    <span class="text-xl font-bold gradient-text">Fund.tires</span>
+                </div>
+                <p class="text-gray-400 mb-4">
+                    The world's first GoFundMe × Pump.tires hybrid on PulseChain
+                </p>
+                <p class="text-sm text-gray-500">
+                    © 2025 Fund.tires. Built on PulseChain for the community.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Campaign creation specific functionality
+        let currentStep = 1;
+        let campaignData = {};
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            setupFormValidation();
+            updateCalculations();
+        });
+
+        function setupFormValidation() {
+            // Title length counter
+            document.getElementById('campaignTitle')?.addEventListener('input', (e) => {
+                document.getElementById('titleLength').textContent = e.target.value.length;
+            });
+
+            // Description length counter
+            document.getElementById('campaignDescription')?.addEventListener('input', (e) => {
+                document.getElementById('descriptionLength').textContent = e.target.value.length;
+            });
+
+            // Duration slider
+            document.getElementById('campaignDuration')?.addEventListener('input', (e) => {
+                document.getElementById('durationValue').textContent = `${e.target.value} days`;
+            });
+
+            // Update calculations on form changes
+            ['fundingGoal', 'milestoneCount', 'campaignCategory'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', updateCalculations);
+            });
+        }
+
+        function updateCalculations() {
+            const goal = parseFloat(document.getElementById('fundingGoal')?.value) || 10000;
+            const milestones = parseInt(document.getElementById('milestoneCount')?.value) || 5;
+            const category = document.getElementById('campaignCategory')?.value || 'Personal';
+
+            const stageAmount = Math.floor(goal / milestones);
+            const depositPerStage = stageAmount;
+            const totalDeposit = depositPerStage * milestones;
+            const creationFee = getCreationFee(category);
+            const totalRequired = totalDeposit + creationFee;
+
+            // Update UI
+            document.getElementById('stageAmount').textContent = `${stageAmount.toLocaleString()} PLS`;
+            document.getElementById('creatorDeposit').textContent = `${totalDeposit.toLocaleString()} PLS`;
+            document.getElementById('creationFee').textContent = `${creationFee} PLS`;
+            document.getElementById('totalRequired').textContent = `${totalRequired.toLocaleString()} PLS`;
+
+            // Generate milestones
+            generateMilestones(milestones, stageAmount);
+        }
+
+        function getCreationFee(category) {
+            const fees = {
+                'Personal': 25,
+                'Business': 50,
+                'Charity': 15,
+                'Emergency': 10,
+                'Creative': 25
+            };
+            return fees[category] || 25;
+        }
+
+        function generateMilestones(count, amount) {
+            const container = document.getElementById('milestonesList');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= count; i++) {
+                const milestone = document.createElement('div');
+                milestone.className = 'milestone-card rounded-lg p-4';
+                milestone.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-semibold">Milestone ${i}</h4>
+                        <span class="text-sm text-gray-400">${amount.toLocaleString()} PLS</span>
+                    </div>
+                    <div class="space-y-3">
+                        <input type="text" class="w-full form-input rounded-lg px-3 py-2 text-white text-sm" 
+                               placeholder="What will you deliver in this milestone?">
+                        <textarea class="w-full form-input rounded-lg px-3 py-2 text-white text-sm" rows="2"
+                                  placeholder="How will you prove completion? (deliverables, screenshots, etc.)"></textarea>
+                    </div>
+                `;
+                container.appendChild(milestone);
+            }
+        }
+
+        function nextStep(step) {
+            if (validateCurrentStep()) {
+                // Hide current step
+                document.getElementById(`step${currentStep}Content`).classList.add('hidden');
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                document.getElementById(`step${currentStep}`).classList.add('completed');
+
+                // Show next step
+                currentStep = step;
+                document.getElementById(`step${step}Content`).classList.remove('hidden');
+                document.getElementById(`step${step}`).classList.add('active');
+
+                // Update review if going to step 4
+                if (step === 4) {
+                    updateReview();
+                }
+
+                // Animate step transition
+                anime({
+                    targets: `#step${step}Content`,
+                    opacity: [0, 1],
+                    translateY: [20, 0],
+                    duration: 500,
+                    easing: 'easeOutQuart'
+                });
+            }
+        }
+
+        function previousStep(step) {
+            // Hide current step
+            document.getElementById(`step${currentStep}Content`).classList.add('hidden');
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+
+            // Show previous step
+            currentStep = step;
+            document.getElementById(`step${step}Content`).classList.remove('hidden');
+            document.getElementById(`step${step}`).classList.add('active');
+            document.getElementById(`step${step}`).classList.remove('completed');
+
+            // Animate step transition
+            anime({
+                targets: `#step${step}Content`,
+                opacity: [0, 1],
+                translateY: [-20, 0],
+                duration: 500,
+                easing: 'easeOutQuart'
+            });
+        }
+
+        function validateCurrentStep() {
+            switch (currentStep) {
+                case 1:
+                    const title = document.getElementById('campaignTitle').value.trim();
+                    const category = document.getElementById('campaignCategory').value;
+                    const goal = document.getElementById('fundingGoal').value;
+
+                    if (!title || title.length < 5) {
+                        fundTires?.showNotification('Campaign title must be at least 5 characters', 'error');
+                        return false;
+                    }
+                    if (!category) {
+                        fundTires?.showNotification('Please select a category', 'error');
+                        return false;
+                    }
+                    if (!goal || goal < 100) {
+                        fundTires?.showNotification('Funding goal must be at least 100 PLS', 'error');
+                        return false;
+                    }
+                    break;
+                case 2:
+                    const description = document.getElementById('campaignDescription').value.trim();
+                    if (!description || description.length < 50) {
+                        fundTires?.showNotification('Campaign description must be at least 50 characters', 'error');
+                        return false;
+                    }
+                    break;
+                case 3:
+                    const milestoneInputs = document.querySelectorAll('#milestonesList input[type="text"]');
+                    for (let input of milestoneInputs) {
+                        if (!input.value.trim()) {
+                            fundTires?.showNotification('Please fill in all milestone details', 'error');
+                            return false;
+                        }
+                    }
+                    break;
+            }
+            return true;
+        }
+
+        function updateReview() {
+            const title = document.getElementById('campaignTitle').value;
+            const category = document.getElementById('campaignCategory').value;
+            const goal = document.getElementById('fundingGoal').value;
+            const duration = document.getElementById('campaignDuration').value;
+            const milestones = document.getElementById('milestoneCount').value;
+            const creationFee = getCreationFee(category);
+            const totalDeposit = (goal / milestones) * milestones;
+            const totalRequired = totalDeposit + creationFee;
+
+            document.getElementById('reviewTitle').textContent = title;
+            document.getElementById('reviewCategory').textContent = category;
+            document.getElementById('reviewGoal').textContent = `${parseInt(goal).toLocaleString()} PLS`;
+            document.getElementById('reviewDuration').textContent = `${duration} days`;
+            document.getElementById('reviewMilestones').textContent = `${milestones} stages`;
+            document.getElementById('reviewCreationFee').textContent = `${creationFee} PLS`;
+            document.getElementById('reviewDeposit').textContent = `${totalDeposit.toLocaleString()} PLS`;
+            document.getElementById('reviewTotal').textContent = `${totalRequired.toLocaleString()} PLS`;
+        }
+
+        // Launch campaign
+        document.getElementById('launchCampaign')?.addEventListener('click', async () => {
+            if (!fundTires?.isWalletConnected) {
+                fundTires?.showNotification('Please connect your wallet first', 'error');
+                return;
+            }
+
+            const button = document.getElementById('launchCampaign');
+            button.disabled = true;
+            button.innerHTML = `
+                <span class="flex items-center space-x-2">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <span>Launching...</span>
+                </span>
+            `;
+
+            // Simulate launch process
+            setTimeout(() => {
+                fundTires?.showNotification('Campaign launched successfully! Redirecting...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'discover.html';
+                }, 2000);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
